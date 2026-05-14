@@ -4,7 +4,7 @@
 
 This is a helpful utility to create custom YOLO and Roboflow style datasets from multiple YOLO style "source" datasets. It supports dropping certain classes entirely, "merging" different classes into a single class (e.g. joining "man" and "woman" into one "human" class), dropping certain classes from evaluation splits, and more!
 
-This is one of my meaningful python projects, so constructive criticism is welcome! 
+This is one of my first meaningful python projects, so constructive criticism is welcome! 
 
 ## Usage
 
