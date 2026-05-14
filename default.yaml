@@ -1,0 +1,42 @@
+# Default merge config for `make_dataset.py`.
+#
+# Each entry in `primary_sources` must be a YOLO-format root containing:
+#   - images/
+#   - labels/
+#   - dataset.yaml or data.yaml (with a `names` field: list or id->name map)
+#
+# Copy this file, point paths at your own sources, then run:
+#   python make_dataset.py
+# To point to a different config file, run:
+#   python make_dataset.py path_to_configs/your_config.yaml
+# (or call `make_dataset(Path("configs/your_config.yaml"))` from code).
+#
+# `train_only_sources`: all samples go to train only (no val/test split).
+# Remove entries you do not use, or replace with your own paths.
+
+primary_sources:    # these sources are the normal ones, and will be subject to splitting according to test_frac and val_frac
+  - sources/primary_dataset_a
+  - sources/primary_dataset_b
+
+train_only_sources: # these sources will only be put in the train split in their entirety
+  - sources/train_only/hard_negatives
+  - sources/train_only/extra_labeled_train
+  - sources/train_only/synthetic_or_augmented
+
+use_new_train_only_classes: false # if false, the train only class sources will be dropped from the
+# created dataset UNLESS the class is ALREADY a class in the primary sources. If true, the classes 
+# that are unique to the train_only sources will be added to the new dataset. I recommend you 
+# keep this false unless you have a very good reason to do otherwise.
+
+seed: 42        # seed to make the splits deterministic
+test_frac: 0.1  # fraction of data from primary sources to be put in the test split
+val_frac: 0.2   # fraction of data from primary sources to be put in the val split
+
+drop_classes:   # these classes will be dropped from ALL sources across ALL splits
+  - puppy
+
+merge_rules:    # we combine the classes in "sources" to be the "target" class in the created dataset
+  - sources: [man, woman]
+    target: person
+
+drop_eval_classes: [] # these classes are dropped only from the evaluation splits (eg, test and val)
